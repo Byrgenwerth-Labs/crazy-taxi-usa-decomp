@@ -1980,6 +1980,68 @@ static int SetPeopleParent(PEOPLE_LOCATE *ppl_loc, int no)
 
 /*
 ================
+parentMain
+
+Updates active pedestrians in a spawn group each frame, places unspawned ones
+when the group comes into range ahead of the taxi, and closes the group once far behind
+================
+*/
+static void parentMain(Parent *parent)
+{
+    int i;
+    int num;
+    int ninzu = 0;
+    int m_bit = 0;
+    CAR_DATA *cd;
+    Uint32 manage_bitno;
+    NLpoint3 pv;
+    Float bw_dis;
+
+    cd = Car_Data;
+
+    for (i = num = 0; i < parent->defpos->num; i++) {
+        if (parent->people[i].flag >= 0) {
+            if (parent->people[i].flag != 0) {
+                peopleMain(&parent->people[i]);
+            }
+        } else {
+            num++;
+        }
+    }
+
+    nlPushUnitMatrix();
+    nlLoadMatrix(&pp_Car_Mat);
+    nlCalcPoint(&parent->defpos->pos, &pv);
+    nlPopMatrix(1);
+
+    if (nlLength(&parent->defpos->pos, &cd->pd.pos) < 1000.0f && pv.z < 0.0f) {
+        for (i = 0; i < 6 && num > 0 && ninzu < parent->defpos->num; i++) {
+            if (parent->people[ninzu].flag == -1) {
+                if (SetPeople(parent, ninzu) == 1) {
+                    num--;
+                    ninzu++;
+                    parent->birth++;
+                }
+            }
+        }
+    } else {
+        bw_dis = 1200.0f;
+        if (pv.z > bw_dis) {
+            m_bit = parent->tbl_no % 32;
+            if (m_bit > 0) {
+                manage_bitno = 1 << (m_bit - 1);
+            } else {
+                manage_bitno = 0;
+            }
+            PointManager[parent->tbl_no >> 5] &= ~manage_bitno;
+            Num_People -= parent->birth;
+            nlCloseEvent(parent);
+        }
+    }
+}
+
+/*
+================
 SetPeople
 
 Picks a random spot around a group's spawn point and places a pedestrian there

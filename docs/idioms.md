@@ -23,6 +23,7 @@ Each with a function that shows it.
 - **A conversion to a whole number that stands at a later line:** a whole number in a chain of float calculations, `s32 tmp = x * cos - y * sin;` (Rdr_SpritePut).
 
 - **The address of a register in two steps, `lui; ori`, and used twice from there** (`lw v1,(v0)`, `sw v1,(v0)`): a `volatile` address. Without `volatile` each access has the address in itself (aica_mono: 3 of 8 instructions).
+- **Saved registers in another order, and the first two `move x,zero` belong to other locals than ours:** the compiler uses one zero for all variables that are 0 at that place, that of the local which is used last in the function. In parentMain that was one whose value at the declaration nothing reads, `int m_bit = 0;` (16 of 180 instructions).
 - **`$v1` where ours has `$v0` for the first value behind a call,** or whole groups of registers that have changed places behind it: the function that is called had no prototype and counted as one that returns an int. It can also stand further down in the same file (FMCloseAll in FM_Term: 4 of 13 instructions; LoadBigOne in CT_MainInit: 44 of 249).
 - **Texts in .rodata that nothing uses,** at the place of a function that only returns: the code behind its `return` was there, and the compiler wrote down its texts (PAL_SettingLoop).
 - **A float whose last bits fit no short number** is the sum of two that do: `1.15f - 1.272f` is 0xBDF9DB20, `-0.122f` is 0xBDF9DB23 (posDrv in PutDriver).
@@ -77,6 +78,7 @@ Each with a function that shows it.
 
 - **Comparisons with 1, 2, 3 and 0 one by one,** where ours are one range: something else stands in front of them in the same `&&`, such as `a != 2 || (a == 2 && b != 1 && b != 2 && b != 3 && b != 0)` (exec_loop: 13 of 151 instructions without the second test of a).
 - **`a == b || a == c`** and the negated `&&` with the arms exchanged give different branches (TSH_ShadowCabDraw).
+- **A member that is loaded for the test at the loop's end and again at its head** (`lw v0,8(a3); bnel v0,zero; lw v1,8(a3)`): a pointer of its own, set in the loop from the one that counts, `pTriList = (sRdrVUSkinTriList *) pWithinUpk; if (pTriList->count == 0) { break; }`. With a cast at each place the compiler sees the same address twice and loads once (Rdr_SkinConstruct: 26 of 157 instructions).
 - **A loop's count that is multiplied afresh each time** (`li 24; mult`), where ours counts the product along: the compiler didn't take it for a loop (SplitConstruct, where the original's form isn't known).
 
 ### Calls

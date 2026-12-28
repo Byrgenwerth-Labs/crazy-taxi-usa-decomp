@@ -4,7 +4,7 @@ What is said here is about the USA version's build of 2001-04-08, `SLUS_202.02`,
 
 ## State
 
-**1,998 of 2,005 functions match** (643,432 of 647,640 bytes, 99.35 %) and have no [match] finding (2026-12-27). The other seven are written, too: `notes/open/` has the best version of each, and what was tried.
+**2,000 of 2,005 functions match** (644,780 of 647,640 bytes, 99.56 %) and have no [match] finding (2026-12-27). The other five are written, too: `notes/open/` has the best version of each, and what was tried.
 
 | open function | file | differs in | what |
 |---|---|---|---|
@@ -12,9 +12,12 @@ What is said here is about the USA version's build of 2001-04-08, `SLUS_202.02`,
 | Result_Passenger_Put | nd_result.c | 3 of 230 | an address that is loaded once more |
 | getNearCourseIndex | goi_packs.c | 8 of 215 | a copy more of a table's address at the end of a loop, and what it moves |
 | Sound_Execute | rin_SoundMan.c | 15 of 73 | two addresses that are loaded too early |
-| parentMain | nd_people.c | 16 of 180 | three registers that have changed places |
 | SplitConstruct | rdr_shape.c | 0 of 163, in a natural form 61 | a jump into a loop that never repeats, which nobody would have written |
-| Rdr_SkinConstruct | rdr_skin.c | 0 of 157, in a natural form 26 | a member that is read as another type and shifted |
+
+Two were open for long and were solved in [the version that was sold](https://github.com/lemiur/crazy-taxi-usa-retail-decomp), where they have the same code:
+
+- **parentMain** (nd_people.c): `int m_bit = 0;`. Nothing reads this value, but the compiler uses the zero for the test in front of the first loop, and so three other registers find their places (`Uint32 manage_bitno = 0;` would do the same; that variable gets its zero further down, so `m_bit` is the likelier one). And `bw_dis` is the distance behind the taxi, 1200, not the result of nlLength: the records have it in $f0, where that number is loaded.
+- **Rdr_SkinConstruct** (rdr_skin.c): a pointer of the right type to the entry, `pTriList = (sRdrVUSkinTriList *) pWithinUpk;`, instead of a cast at each place. The compiler then loads `count` twice, as the original does.
 
 - `python tools/compare.py`, `build/bin/rules` and `python tools/build.py --types` (4,046 of 4,046 layout checks) end with exit code 0.
 
@@ -172,7 +175,7 @@ The definitions of Initialize_Replay and exec_loop_Replay stand in cgame.c in fr
 `config/accepted.csv` has them function by function, with addresses. The numbers are the ones in front of its evidence.
 
 1. **`nlLength`** (nlvect.h): assembly for vector unit 0, 88 places in 49 functions, all with the same instructions (`tools/inline_asm.py`). C can't give them. It needs `volatile` and a result in a float register: BreakBeachFlag, OnCamInit, Run_Proposal and Put_Fountain match with both, none without `volatile`, three of four with the result in an ordinary register.
-2. **Assembly of a function's own** for vector unit 0, only for the instructions of one line each: nlRotateXSC, nlRotateYSC, nlRotateZSC, MatrixMultiply and PointMatrixMultiply in nlxmtr.c, and line 874 in execCamera. execCamera isn't in `src/` yet.
+2. **Assembly of a function's own** for vector unit 0, only for the instructions of one line each: nlRotateXSC, nlRotateYSC, nlRotateZSC, MatrixMultiply and PointMatrixMultiply in nlxmtr.c, and line 874 in execCamera.
 3. **`BREAKPOINT()`**, a macro of ours for `break 1`, which stops the program for the debugger: Strm_OpenFromBank (102AFC), Err_AssertFail (19E00C, 19E050).
 4. **The hardware's registers** as `volatile` addresses with Sony's names (`include/library.h`): 18 functions. AICA_MASTER, a register of the arcade board that aica_mono and aica_stereo (packm.c) still write to, is the same: without `volatile` 3 of their 8 and 7 instructions differ.
 5. **`ExitHandler()`**, Sony's macro for `sync.l; ei` at the end of an interrupt handler: Mpeg_Handler and SysTimerHandler.
@@ -260,6 +263,7 @@ No place waits for a decision: `config/proposed.csv` is empty.
 - **ChangeObjGroup** (change_poly.c) takes the entries of a group for pointers; they are structures.
 - **SetPeople** (nd_people.c) adds a vector whose y never got a value to a place.
 - **BreakDrumcans** (set_obj_tbl.c) places the parts by the table of the boxes, not by its own.
+- **SaveBackupFunc** (menu.c) passes a variable that has no value to callWarnning when a memory card can't be formatted. The error is in another one, retBK.
 - **execCamera** (camera.c) reads the entry -1 of a table of views when no view is nearer than the one before.
 - **Three calls of the demonstration** (goi_packs.c, adv_pack.c) are in the table of functions without a prototype: the radius within which the course is loaded arrives as a double, and the distance as a whole number.
 - **Four functions of the renderer that nothing calls:** Rdr_FntUnload (rdr_font.c) would load the font again that is to go, not the others. Rdr_ShadowVol (rdr_volshadow.c) passes the camera where its place belongs. Rdr_GifTex (rdr_gifpack.c) compares the texture's flags with the numbers of two formats. Rdr_VUSkin (rdr_skin.c) leaves two members unset that Rdr_AllItems reads.
@@ -273,9 +277,11 @@ No place waits for a decision: `config/proposed.csv` is empty.
 
 ## Tests of the tools
 
+The counts of changed addresses and planted mistakes are from the state before parentMain and Rdr_SkinConstruct matched.
+
 - `tools/selftest.sh` with Hard Hitter Tennis's folder (it needs that game's executable and compiler): both comparison programs and the rule checker give what their examples ask for, among them 248 findings of the rule checker.
 - `tools/tests/planted.sh`, a part of it: 55 cases in this project's own files, among them a changed half of an address, a letter of a text, the last place of a float, a member of the same type, a number in a table, two functions in the wrong order, a register, macro, `volatile` or assembly in a function that isn't on the list: all as expected.
 - `tools/tests/pairtest.py 100000` changed each of the 30,719 addresses in the matching functions once. 155 changes weren't noticed, all but six of them at constants in the small data. The 96 of an earlier run were looked at: each leads to the next one of two equal constants, such as 0.00001 in anim.c and 65536 / 2 pi in nlmath.c.
-- `tools/records.py`: 1,880 of the 1,998 matching functions have the original's blocks and variables, with their types and registers.
+- `tools/records.py`: 1,882 of the 2,000 matching functions have the original's blocks and variables, with their types and registers.
 - **Planted mistakes:** `build/bin/mutate -s src -n 1 -r 20261227` tried 1,558 changes. 172 didn't compile, and 1,381 of the other 1,386 were noticed. Four of the rest give the same code, among them `while (2)` for `while (1)` and a number in the unreachable part of Strm_GetSize. The fifth, a letter in a text of PAL_SettingLoop's unreachable part, is found by `tools/compare.py` (CONSTANTS), not by `match`.
 - 830 functions, 761 of them unread machine drafts, were compared with both comparison programs: they agree on every one.

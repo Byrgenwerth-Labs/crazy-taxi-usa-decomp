@@ -74,7 +74,7 @@ void Ps2_LoadDc0(void)
             gPs2_Obj[lp].pShape = Res_Load(gPs2_Obj[lp].fName, NULL, "sShape");
             Rdr_ShapeConstruct(gPs2_Obj[lp].pShape, gPs2_Obj[lp].fName);
             if (isNotShadow(lp)) {
-                gPs2_Obj[lp].pShape->rdrFlags |= 0x20;      // nothing reads this flag
+                gPs2_Obj[lp].pShape->rdrFlags |= 0x20;      // drawn after the shadows: none falls on it
             }
         }
     }

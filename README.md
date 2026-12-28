@@ -2,7 +2,7 @@
 
 A byte-matching decompilation of **Crazy Taxi** for the PlayStation 2, in the USA version's build of 8 April 2001 (`SLUS_202.02`). Its executable still has the debug info, so types, names, source files and lines are the originals. It is C, and optimised.
 
-**All 2,005 functions of the game's own code are written, and 1,998 of them compile to the original's bytes:** 643,432 of 647,640 bytes (99.35 %). The seven others stand in `notes/open/`, each with what still differs:
+**All 2,005 functions of the game's own code are written, and 2,000 of them compile to the original's bytes:** 644,780 of 647,640 bytes (99.56 %). The five others stand in `notes/open/`, each with what still differs:
 
 | Function | File | What differs |
 |---|---|---|
@@ -10,10 +10,9 @@ A byte-matching decompilation of **Crazy Taxi** for the PlayStation 2, in the US
 | Result_Passenger_Put | nd_result.c | 3 of 230 instructions |
 | getNearCourseIndex | goi_packs.c | 8 of 215 |
 | Sound_Execute | rin_SoundMan.c | 15 of 73 |
-| parentMain | nd_people.c | three registers, in 16 of 180 |
-| SplitConstruct, Rdr_SkinConstruct | rdr_shape.c, rdr_skin.c | nothing, but only in a form that nobody would have written |
+| SplitConstruct | rdr_shape.c | nothing, but only in a form that nobody would have written |
 
-NOTES.md says how the compiler was found, what the executable holds, which odd forms the source has and why, and what is known about the seven functions that are open.
+NOTES.md says how the compiler was found, what the executable holds, which odd forms the source has and why, and what is known about the five functions that are open.
 
 No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
 This is an unofficial project, not connected with the game's developers or publishers.
@@ -36,7 +35,7 @@ This is an unofficial project, not connected with the game's developers or publi
    SN's program is a Windows one and runs through WSL as it is. The scripts are written for Windows; plain Linux isn't tested.
 3. `python tools/extract.py`, then `python tools/build.py --types`: all 4,046 layout checks must pass.
 4. Build the C tools with the host `gcc` in WSL: `wsl.exe -e make -C tools`. They go to `build/bin/`.
-5. `python tools/compare.py` must say `1998 of 2005 functions match (643,432 of 647,640 bytes, 99.35%)` and end with exit code 0, and `wsl.exe -e build/bin/rules` must report 0 [match] findings.
+5. `python tools/compare.py` must say `2000 of 2005 functions match (644,780 of 647,640 bytes, 99.56%)` and end with exit code 0, and `wsl.exe -e build/bin/rules` must report 0 [match] findings.
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
