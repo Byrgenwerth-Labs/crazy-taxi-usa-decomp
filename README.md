@@ -1,8 +1,40 @@
-# Crazy Taxi decompilation (USA, build of 2001-04-08)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Crazy Taxi. USA, a build of April 2001. Its records were still aboard. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A byte-matching decompilation of Crazy Taxi*<br>
+*(PlayStation 2, USA): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A byte-matching decompilation of **Crazy Taxi** for the PlayStation 2, in the USA version's build of 8 April 2001 (`SLUS_202.02`). Its executable still has the debug info, so types, names, source files and lines are the originals. It is C, and optimised.
 
 **All 2,005 functions of the game's own code are written, and 2,000 of them compile to the original's bytes:** 644,780 of 647,640 bytes (99.56 %). The five others stand in `notes/open/`, each with what still differs:
+
+<details>
+<summary><b>The open functions</b></summary>
 
 | Function | File | What differs |
 |---|---|---|
@@ -12,16 +44,16 @@ A byte-matching decompilation of **Crazy Taxi** for the PlayStation 2, in the US
 | Sound_Execute | rin_SoundMan.c | 15 of 73 |
 | SplitConstruct | rdr_shape.c | nothing, but only in a form that nobody would have written |
 
+</details>
+
 NOTES.md says how the compiler was found, what the executable holds, which odd forms the source has and why, and what is known about the five functions that are open.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
-This is an unofficial project, not connected with the game's developers or publishers.
+<a id="setup"></a>
 
-## What counts
-
-2,005 functions, 647,640 bytes, in 123 C files, and 12 files with only variables: all of the game's own code. GCC's library, newlib, Sony's and CRI's libraries and the programs of the vector units are left out (NOTES.md, "What the executable holds").
-
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put the executable, `SLUS_202.02`, in `orig/` (8,816,844 bytes). SHA-1: `ba97de47c251c53c248ba571ba097769d9586a99`
 2. Unpack these three compilers into folders of their names under one folder in WSL, and enter it as "compilers" in `config/toolchain.json`, or set `HH_COMPILERS` in both Windows and WSL:
@@ -39,7 +71,12 @@ This is an unofficial project, not connected with the game's developers or publi
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## Working on a function
+<a id="working-on-a-function"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py Mem_Malloc                 # instructions with source lines, inlined functions, variables with registers
@@ -68,7 +105,27 @@ build/bin/rules                                 # check src/ against the source 
 
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares the same static variables. It must also pass the [match] rules (`rules`); until then it stands in `notes/open/`, not in `src/`.
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->2,000 of 2,005 functions matched (99.75%), 644,780 of 647,640 bytes (99.56%).
+
+</details>
+<details>
+<summary><b>What counts</b></summary>
+
+2,005 functions, 647,640 bytes, in 123 C files, and 12 files with only variables: all of the game's own code. GCC's library, newlib, Sony's and CRI's libraries and the programs of the vector units are left out (NOTES.md, "What the executable holds").
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -77,7 +134,9 @@ A function counts as matched when its length and every instruction are identical
 | Preprocessor | Sony's `2.9-ee-991111a` |
 | Flags | `-O2 -g -G8 -ffast-math -fno-common` for all files, assembler `-g -G8` |
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -94,12 +153,31 @@ A function counts as matched when its length and every instruction are identical
 | `NOTES.md` | what is known about the game and the compiler, and what is open |
 | `AGENTS.md` | the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 `tools/tests/pairtest.py` changes every address in the matching functions of the original, one at a time: of 30,719 changes it noticed all but 155. `build/bin/mutate` plants mistakes in our source: of 1,386 that compiled it noticed all but five, of which four give the same code and one is found by `compare.py`. NOTES.md, "Tests of the tools", has more.
 
 The tools have tests of their own: `bash tools/selftest.sh FOLDER`, in WSL, where FOLDER is that of Hard Hitter Tennis's decompilation. They need that game's executable in its `orig/`, and its compiler, `ee-gcc2.96`, beside this game's.
 
-## Credits
+</details>
+<details>
+<summary><b>Credits</b></summary>
 
-The tools come from the earlier projects of the same series, [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp) first. The mathematics was found with the source of [XGIII](https://github.com/lemiur/xgiii-usa-decomp), and the names of the sound driver's commands with that of Alias.
+The tools come from the earlier projects of the same series, [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp) first. The mathematics was found with the source of [XGIII](https://github.com/Byrgenwerth-Labs/xgiii-usa-decomp), and the names of the sound driver's commands with that of Alias.
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
+This is an unofficial project, not connected with the game's developers or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
