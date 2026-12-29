@@ -1,5 +1,7 @@
 # Source rules
 
+**Before any code is left out of this project, for whatever reason, the project's owner has to be asked.** That goes for people and for AI agents alike.
+
 What counts: every instruction and every address is the original's (`python tools/compare.py`), and `build/bin/rules` has no [match] finding. The aim is source that a programmer of 2001 could have written and that reads well; the bytes are its proof.
 **Which odd forms are accepted** stands in NOTES.md and, function by function, in `config/accepted.csv`. `config/proposed.csv` has what waits for a decision; at the moment it is empty.
 **A new case** (assembly, another `volatile` or macro of ours, an empty branch, a value that nothing reads) needs four things: the original's instructions or records show it, it was tested with and without, more natural forms don't match, and it invents least. Contrived code stays open. No compiler option beyond those in `config/toolchain.json`.

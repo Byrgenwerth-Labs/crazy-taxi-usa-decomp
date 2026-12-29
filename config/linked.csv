@@ -1,0 +1,124 @@
+file,bytes,linked,why
+common/game/FM/src/FM.c,4568,yes,
+common/game/Mpeg/src/ldimage.c,1072,yes,
+common/game/Mpeg/src/mpeg.c,2768,yes,
+common/game/Stream/src/strm.c,1832,yes,
+common/game/anim/src/anim.c,20300,yes,
+common/game/crunch/src/crunch.c,3716,yes,
+common/game/disc/src/disc.c,872,no,.text: 5 of 220 words differ
+common/game/gfx/src/gfx.c,164,yes,
+common/game/inp/src/inp.c,3300,no,1 functions are not in its object
+common/game/maths/src/maths.c,1324,yes,
+common/game/maths/src/mathtrig.c,216,yes,
+common/game/maths/src/vecmat.c,11436,yes,
+common/game/mem/src/mem.c,2564,yes,
+common/game/ps2memcard/src/jis.c,620,yes,
+common/game/ps2memcard/src/ps2memcard.c,6776,yes,
+common/game/rdr/src/rdr.c,7688,no,.text: 7 of 1933 words differ
+common/game/rdr/src/rdr_alpha.c,1144,no,.text: 4 of 289 words differ
+common/game/rdr/src/rdr_font.c,2152,yes,
+common/game/rdr/src/rdr_fsaa.c,2320,no,.text: 2 of 584 words differ
+common/game/rdr/src/rdr_gifpack.c,4960,yes,
+common/game/rdr/src/rdr_prim.c,3048,yes,
+common/game/rdr/src/rdr_shape.c,19084,no,1 functions are not in its object
+common/game/rdr/src/rdr_skin.c,2440,no,.text: 1 of 611 words differ
+common/game/rdr/src/rdr_sprite.c,3936,yes,
+common/game/rdr/src/rdr_taxishadow.c,3672,yes,
+common/game/rdr/src/rdr_texman.c,4960,yes,
+common/game/rdr/src/rdr_volshadow.c,6328,no,.text: 24 of 1586 words differ
+common/game/res/src/res.c,4648,no,.data: overlaps another file
+common/game/sound/src/Snd_EE_global.c,484,yes,
+common/game/sound/src/Snd_EE_listener.c,16,yes,
+common/game/sound/src/Snd_EE_main.c,1608,yes,
+common/game/sound/src/Snd_EE_source.c,1424,yes,
+common/game/sound/src/Snd_EE_stream.c,476,yes,
+common/game/timer/src/timer.c,108,yes,
+ct/game/logic/src/CourseTable.c,164,yes,
+ct/game/logic/src/adv.c,2468,yes,
+ct/game/logic/src/adv_camera.c,3076,yes,
+ct/game/logic/src/backup.c,5184,yes,
+ct/game/logic/src/camera.c,9984,no,.text: 8 of 2503 words differ
+ct/game/logic/src/car.c,6520,no,.text: 16 of 1638 words differ
+ct/game/logic/src/car_main.c,21440,no,.text: 6 of 5372 words differ
+ct/game/logic/src/cgame.c,4024,no,.text: 15 of 1014 words differ
+ct/game/logic/src/change_poly.c,196,yes,
+ct/game/logic/src/colli_obj.c,8668,yes,
+ct/game/logic/src/colli_view.c,16,yes,
+ct/game/logic/src/colli_wall.c,5424,yes,
+ct/game/logic/src/collision.c,6536,yes,
+ct/game/logic/src/config.c,60,yes,
+ct/game/logic/src/eeprom.c,356,yes,
+ct/game/logic/src/effect.c,6188,yes,
+ct/game/logic/src/ending.c,736,yes,
+ct/game/logic/src/etc_car.c,12516,no,.text: 15 of 3137 words differ
+ct/game/logic/src/event.c,1492,no,.data: overlaps another file
+ct/game/logic/src/gd_pack.c,17520,no,.text: 34 of 4420 words differ
+ct/game/logic/src/goi_packs.c,23532,no,1 functions are not in its object
+ct/game/logic/src/gsystem.c,2520,yes,
+ct/game/logic/src/kyaku_colli.c,3488,yes,
+ct/game/logic/src/kyaku_main.c,10948,no,.text: 3 of 2745 words differ
+ct/game/logic/src/landmark.c,1544,yes,
+ct/game/logic/src/lcdlib.c,812,yes,
+ct/game/logic/src/light.c,656,yes,
+ct/game/logic/src/menu.c,42916,no,.text: 3 of 10785 words differ
+ct/game/logic/src/mloop.c,6196,no,.text: 3 of 1559 words differ
+ct/game/logic/src/mv_shadow.c,552,yes,
+ct/game/logic/src/name_entry.c,4524,yes,
+ct/game/logic/src/nd_DCBalloon.c,2064,yes,
+ct/game/logic/src/nd_DCfog.c,2340,yes,
+ct/game/logic/src/nd_DClcd.c,784,yes,
+ct/game/logic/src/nd_DCmini.c,17872,yes,
+ct/game/logic/src/nd_DCminiVoice.c,72,yes,
+ct/game/logic/src/nd_DCminipropo.c,1680,yes,
+ct/game/logic/src/nd_DCperi.c,3436,yes,
+ct/game/logic/src/nd_carsel_mainc.c,7944,yes,
+ct/game/logic/src/nd_course_obj.c,2864,yes,
+ct/game/logic/src/nd_pack.c,1820,yes,
+ct/game/logic/src/nd_people.c,7336,yes,
+ct/game/logic/src/nd_putcourse.c,6900,no,.text: 3 of 1729 words differ
+ct/game/logic/src/nd_result.c,11672,no,1 functions are not in its object
+ct/game/logic/src/nd_sprite.c,27904,yes,
+ct/game/logic/src/nd_sprite_adv.c,8236,yes,
+ct/game/logic/src/objtbl.c,256,yes,
+ct/game/logic/src/pack_jin.c,1420,yes,
+ct/game/logic/src/packm.c,4356,no,.text: 6 of 1091 words differ
+ct/game/logic/src/pfont.c,1764,yes,
+ct/game/logic/src/pfont_put.c,1300,yes,
+ct/game/logic/src/player.c,388,yes,
+ct/game/logic/src/popular_car.c,10824,no,.text: 23 of 2717 words differ
+ct/game/logic/src/ps2_collision.c,1532,yes,
+ct/game/logic/src/ps2_gamemem.c,208,yes,
+ct/game/logic/src/ps2_motion.c,120,yes,
+ct/game/logic/src/ps2_objalpha.c,2864,yes,
+ct/game/logic/src/ps2_objclut.c,2032,yes,
+ct/game/logic/src/ps2_objmgr.c,1508,yes,
+ct/game/logic/src/ps2_setobj.c,80,yes,
+ct/game/logic/src/ps2_spline.c,108,yes,
+ct/game/logic/src/rentex.c,944,yes,
+ct/game/logic/src/rin_Act.c,600,yes,
+ct/game/logic/src/rin_Driver.c,17912,no,.text: 1 of 4501 words differ
+ct/game/logic/src/rin_KyaCamera.c,7920,yes,
+ct/game/logic/src/rin_Motion.c,25976,yes,
+ct/game/logic/src/rin_Pack.c,856,yes,
+ct/game/logic/src/rin_Passenger.c,39520,no,.text: 10 of 9903 words differ
+ct/game/logic/src/rin_SoundMan.c,868,no,1 functions are not in its object
+ct/game/logic/src/rin_Trivial.c,4236,yes,
+ct/game/logic/src/rin_VoiceMan.c,828,yes,
+ct/game/logic/src/rin_chat.c,8596,no,.text: 2 of 2156 words differ
+ct/game/logic/src/rin_shachi.c,984,yes,
+ct/game/logic/src/set_obj.c,3868,yes,
+ct/game/logic/src/set_obj_tbl.c,5668,yes,
+ct/game/logic/src/signal.c,836,yes,
+ct/game/logic/src/spark.c,1392,yes,
+ct/game/logic/src/start_wait.c,716,no,.text: 2 of 179 words differ
+ct/game/logic/src/traffic.c,7548,no,.text: 13 of 1893 words differ
+ct/game/main/src/main.c,8476,no,.data: 37 of 2645 words differ; .text: 11 of 2133 words differ
+ct/game/naomi/src/naomi_stub.c,11252,yes,
+ct/game/naomi/src/nlmath.c,2104,yes,
+ct/game/naomi/src/nlsnd.c,3656,yes,
+ct/game/naomi/src/nlsprite.c,924,yes,
+ct/game/naomi/src/nlvect.c,1868,yes,
+ct/game/naomi/src/nlxmtr.c,10224,yes,
+ct/game/shinobi/src/sg_bup.c,2688,yes,
+ct/game/shinobi/src/sg_pdvib.c,192,yes,
+ct/game/shinobi/src/shinobi_stub.c,3024,yes,
