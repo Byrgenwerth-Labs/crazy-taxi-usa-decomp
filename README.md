@@ -128,8 +128,9 @@ The map and the figures count the code that this project decompiles: 647,640 of 
 | What | Functions | Bytes | |
 |---|---|---|---|
 | Libraries that come with the tools: Sony's, the C library, GCC's | 646 | 134,680 | part of every PS2 game |
-| Programs for the vector units |  | 96,352 | **not decompiled**; not C |
 | Without a name: the space between functions, and small pieces of the libraries |  | 4,648 |  |
+
+The programs for the vector units, 96,352 bytes, are here: 7 files in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLUS_202.02 vu` compares them with the original, and all are identical. The figures don't count them.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
@@ -139,7 +140,7 @@ The map and the figures count the code that this project decompiles: 647,640 of 
 <details>
 <summary><b>What counts</b></summary>
 
-2,005 functions, 647,640 bytes, in 123 C files, and 12 files with only variables: all of the game's own code. GCC's library, newlib, Sony's and CRI's libraries and the programs of the vector units are left out (NOTES.md, "What the executable holds").
+2,005 functions, 647,640 bytes, in 123 C files, and 12 files with only variables: all of the game's own code. GCC's library, newlib, Sony's and CRI's libraries are left out. The programs of the vector units are in `vu/` (NOTES.md, "What the executable holds").
 
 </details>
 <details>

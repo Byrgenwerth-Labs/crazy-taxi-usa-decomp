@@ -47,7 +47,7 @@ The debug info (`.mdebug`) has source files, lines, functions, types, parameters
 | `common/game/gfx/src` | 1 | 1 | 164 | textures |
 | `common/game/timer/src` | 1 | 2 | 108 | the clock |
 
-**Not the game's own, and left out:** the start-up code, newlib (145 functions) and GCC's library (41), whose records have other folders; Sony's and CRI's libraries, which have no records; and the programs of the vector units (seven objects of `common/game/rdr`, 96 KB), which are no C.
+**Not the game's own, and left out:** the start-up code, newlib (145 functions) and GCC's library (41), whose records have other folders; and Sony's and CRI's libraries, which have no records. The programs of the vector units (seven objects of `common/game/rdr`, 96 KB) are no C and are in `vu/`.
 
 - **Names of the files.** The records name a temporary file as the source of each unit. The real name stands in the first record of a line. Twelve units have no functions and so no line; the map has the objects in the same order as the records, and names them: nd_sprite_data.c, colli_data.c, nd_carsel_datac.c, nd_course_data.c, motion_tbl.c, resident_tbl.c, global.c, polydata.c, ps2_rin_motion.c, ps2_stream.c, polygon.c and qtn.c.
 - **What else the map adds:** the order of the objects, the libraries, and the labels of the vector programs. It has no static names; the records do.
